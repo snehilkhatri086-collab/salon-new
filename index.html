@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SalonEase – Luxury Salon Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <div class="logo">Salon<span>Ease</span></div>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home'); return false;">Home</a>
+    <a href="#" onclick="showPage('services'); return false;">Services</a>
+    <a href="#" onclick="showPage('chairs'); return false;">Chairs</a>
+    <a href="#" onclick="showPage('booking'); return false;">Book Now</a>
+    <a href="#" onclick="showPage('admin'); return false;" class="btn-nav">Admin</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('home'); closeMobileMenu(); return false;">Home</a>
+  <a href="#" onclick="showPage('services'); closeMobileMenu(); return false;">Services</a>
+  <a href="#" onclick="showPage('chairs'); closeMobileMenu(); return false;">Chairs</a>
+  <a href="#" onclick="showPage('booking'); closeMobileMenu(); return false;">Book Now</a>
+  <a href="#" onclick="showPage('admin'); closeMobileMenu(); return false;" class="btn-nav-mobile">Admin</a>
+</div>
+
+<!-- ─── HOME PAGE ─── -->
+<div id="page-home" class="page active">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Premium Salon Experience</div>
+      <h1>Where Style<br>Meets <em>Luxury</em></h1>
+      <p class="hero-desc">Experience world-class beauty treatments in an environment crafted for your comfort. Book your appointment in seconds, manage your beauty journey effortlessly.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('booking')">Book Appointment</button>
+        <button class="btn-outline" onclick="showPage('services')">Our Services</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">2,400+</div>
+          <div class="stat-lbl">Happy Clients</div>
+        </div>
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-lbl">Expert Stylists</div>
+        </div>
+        <div>
+          <div class="stat-num">8</div>
+          <div class="stat-lbl">Service Chairs</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card f1">
+        <div class="fc-label">Today's Bookings</div>
+        <div class="fc-val" id="hero-bookings">0</div>
+      </div>
+      <div class="salon-card">
+        <div class="salon-card-header">
+          <div class="salon-card-title">Chair Availability</div>
+          <div class="badge-live">Live</div>
+        </div>
+        <div class="chairs-mini" id="hero-chairs"></div>
+        <div class="appt-mini">
+          <div class="appt-mini-row">
+            <span>Next available slot</span>
+            <span class="appt-time">10:30 AM</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card f2">
+        <div class="fc-label">Satisfaction Rate</div>
+        <div class="fc-val">98%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SERVICES PAGE ─── -->
+<div id="page-services" class="page">
+  <div class="section">
+    <div class="section-tag">✦ What We Offer</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+    <p class="section-sub">Discover our curated menu of beauty and wellness treatments, each designed to deliver exceptional results.</p>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</div>
+
+<!-- ─── CHAIRS PAGE ─── -->
+<div id="page-chairs" class="page">
+  <div class="section">
+    <div class="section-tag">✦ Real-Time Availability</div>
+    <h2 class="section-title">Service <em>Chairs</em></h2>
+    <p class="section-sub">View live chair availability across our salon floor. Green means ready for you right now.</p>
+    <div class="chairs-layout">
+      <div class="salon-floor">
+        <div class="floor-title">Salon Floor – Ground Level</div>
+        <div class="floor-subtitle">8 premium styling chairs • Last updated: just now</div>
+        <div class="chairs-floor" id="chairs-floor"></div>
+        <div class="chair-legend">
+          <div class="legend-item"><div class="legend-dot available"></div> Available</div>
+          <div class="legend-item"><div class="legend-dot occupied"></div> Occupied</div>
+          <div class="legend-item"><div class="legend-dot reserved"></div> Reserved</div>
+        </div>
+      </div>
+      <div class="chair-detail" id="chair-detail">
+        <div class="chair-detail-title">Select a Chair</div>
+        <p style="color:var(--muted);font-size:14px;line-height:1.6;">Click any chair on the floor map to view details, current stylist, and upcoming appointments.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BOOKING PAGE ─── -->
+<div id="page-booking" class="page">
+  <div class="section">
+    <div class="section-tag">✦ Easy Booking</div>
+    <h2 class="section-title">Reserve Your <em>Appointment</em></h2>
+    <p class="section-sub">Complete your booking in just a few simple steps. Instant confirmation guaranteed.</p>
+    <div class="booking-layout">
+      <div>
+        <div class="booking-form" id="booking-form-wrap">
+          <!-- Steps indicator -->
+          <div class="steps-indicator">
+            <div class="step-dot active" id="sdot-1">1</div>
+            <div class="step-line" id="sline-1"></div>
+            <div class="step-dot" id="sdot-2">2</div>
+            <div class="step-line" id="sline-2"></div>
+            <div class="step-dot" id="sdot-3">3</div>
+            <div class="step-line" id="sline-3"></div>
+            <div class="step-dot" id="sdot-4">4</div>
+          </div>
+          <div class="step-labels">
+            <span>Info</span><span></span>
+            <span>Service</span><span></span>
+            <span>Date</span><span></span>
+            <span>Confirm</span>
+          </div>
+
+          <!-- Step 1: Personal Info -->
+          <div class="form-step active" id="step-1">
+            <div class="form-title">Your Details</div>
+            <div class="form-sub">Tell us a little about yourself</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="f-firstname" placeholder="Priya">
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="f-lastname" placeholder="Sharma">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="f-email" placeholder="priya@example.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="f-phone" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label>Notes (optional)</label>
+              <textarea id="f-notes" placeholder="Any special requests or preferences..."></textarea>
+            </div>
+            <div class="form-nav">
+              <button class="btn-next" onclick="goStep(2)">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Choose Service -->
+          <div class="form-step" id="step-2">
+            <div class="form-title">Choose Service</div>
+            <div class="form-sub">Select one or more treatments</div>
+            <div class="service-pills" id="service-pills"></div>
+            <div class="form-group" style="margin-top:24px">
+              <label>Preferred Stylist</label>
+              <select id="f-stylist">
+                <option value="">No preference</option>
+                <option>Aisha Khan</option>
+                <option>Sofia Reyes</option>
+                <option>Priti Verma</option>
+                <option>Meena Joshi</option>
+              </select>
+            </div>
+            <div class="form-nav">
+              <button class="btn-back" onclick="goStep(1)">← Back</button>
+              <button class="btn-next" onclick="goStep(3)">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Date & Time -->
+          <div class="form-step" id="step-3">
+            <div class="form-title">Date & Time</div>
+            <div class="form-sub">Pick your preferred slot</div>
+            <div class="form-group">
+              <label>Select Date</label>
+              <input type="date" id="f-date">
+            </div>
+            <div class="form-group">
+              <label>Available Time Slots</label>
+              <div class="time-slots" id="time-slots"></div>
+            </div>
+            <div class="form-group">
+              <label>Preferred Chair</label>
+              <select id="f-chair">
+                <option value="">Auto-assign</option>
+                <option>Chair 1</option><option>Chair 2</option><option>Chair 3</option>
+                <option>Chair 4</option><option>Chair 5</option><option>Chair 6</option>
+                <option>Chair 7</option><option>Chair 8</option>
+              </select>
+            </div>
+            <div class="form-nav">
+              <button class="btn-back" onclick="goStep(2)">← Back</button>
+              <button class="btn-next" onclick="goStep(4)">Review →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Review & Confirm -->
+          <div class="form-step" id="step-4">
+            <div class="form-title">Review & Confirm</div>
+            <div class="form-sub">Please verify your appointment details</div>
+            <div id="review-summary" style="background:var(--cream);border-radius:16px;padding:24px;margin-bottom:24px;"></div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select id="f-payment">
+                <option>Pay at Salon</option>
+                <option>Online Payment (UPI)</option>
+                <option>Credit / Debit Card</option>
+              </select>
+            </div>
+            <div class="form-nav">
+              <button class="btn-back" onclick="goStep(3)">← Back</button>
+              <button class="btn-next" onclick="submitBooking()" style="background:var(--sage);">✓ Confirm Booking</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmation -->
+        <div class="confirmation" id="booking-confirmation">
+          <div class="confirm-icon">🎉</div>
+          <div class="confirm-title">Booking Confirmed!</div>
+          <div class="confirm-id" id="confirm-id"></div>
+          <div class="confirm-details" id="confirm-details"></div>
+          <button class="btn-primary" style="margin-top:32px" onclick="resetBooking()">Book Another</button>
+        </div>
+      </div>
+
+      <!-- Booking Summary -->
+      <div class="booking-summary">
+        <div class="summary-card">
+          <div class="summary-title">Booking Summary</div>
+          <div class="summary-item"><span class="summary-label">Client</span><span class="summary-val" id="sum-name">—</span></div>
+          <div class="summary-item"><span class="summary-label">Service(s)</span><span class="summary-val" id="sum-service">—</span></div>
+          <div class="summary-item"><span class="summary-label">Stylist</span><span class="summary-val" id="sum-stylist">—</span></div>
+          <div class="summary-item"><span class="summary-label">Date</span><span class="summary-val" id="sum-date">—</span></div>
+          <div class="summary-item"><span class="summary-label">Time</span><span class="summary-val" id="sum-time">—</span></div>
+          <div class="summary-item"><span class="summary-label">Chair</span><span class="summary-val" id="sum-chair">—</span></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="price" id="sum-price">₹0</span>
+          </div>
+        </div>
+        <div class="summary-card" style="margin-top:20px;">
+          <div class="summary-title" style="font-size:16px;">Your Past Bookings</div>
+          <div id="client-history" style="font-size:13px;color:var(--muted);line-height:2;">No previous bookings found.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ADMIN PAGE ─── -->
+<div id="page-admin" class="page">
+  <div class="admin-login" id="admin-login-view">
+    <div class="admin-login-card">
+      <div class="admin-logo">Salon<span>Ease</span></div>
+      <div class="admin-sub">Administrator Portal</div>
+      <div class="admin-form-group">
+        <label>Username</label>
+        <input type="text" id="admin-user" placeholder="admin" value="admin">
+      </div>
+      <div class="admin-form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" value="salon123">
+      </div>
+      <button class="btn-admin" onclick="adminLogin()">Access Dashboard →</button>
+      <p style="text-align:center;margin-top:16px;font-size:12px;color:rgba(255,255,255,.3);">Default: admin / salon123</p>
+    </div>
+  </div>
+
+  <div class="admin-dashboard" id="admin-dashboard-view">
+    <div class="admin-header">
+      <div class="admin-greeting">Welcome back, <span>Manager</span> 👋</div>
+      <button class="btn-logout" onclick="adminLogout()">Logout</button>
+    </div>
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <div class="admin-stat-num" id="stat-today">0</div>
+        <div class="admin-stat-lbl">Today's Appointments</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-num" id="stat-pending">0</div>
+        <div class="admin-stat-lbl">Pending Confirmations</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-num" id="stat-available">0</div>
+        <div class="admin-stat-lbl">Available Chairs</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-num" id="stat-revenue">₹0</div>
+        <div class="admin-stat-lbl">Today's Revenue</div>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-card">
+        <div class="admin-card-title">Appointments <span>Manage & Adjust</span></div>
+        <table class="appt-table">
+          <thead>
+            <tr>
+              <th>Client</th><th>Service</th><th>Time</th>
+              <th>Chair</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-appt-body"></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="admin-card">
+          <div class="admin-card-title">Chair Status <span>Live</span></div>
+          <div class="admin-chair-list" id="admin-chairs-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── EDIT MODAL ─── -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">Adjust Appointment</div>
+    <div class="form-group">
+      <label>Client Name</label>
+      <input type="text" id="modal-client" readonly style="opacity:.6">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>New Date</label>
+        <input type="date" id="modal-date">
+      </div>
+      <div class="form-group">
+        <label>New Time</label>
+        <input type="time" id="modal-time">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Assign Chair</label>
+      <select id="modal-chair">
+        <option>Chair 1</option><option>Chair 2</option><option>Chair 3</option>
+        <option>Chair 4</option><option>Chair 5</option><option>Chair 6</option>
+        <option>Chair 7</option><option>Chair 8</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select id="modal-status">
+        <option value="confirmed">Confirmed</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div class="form-nav" style="margin-top:0">
+      <button class="btn-back" onclick="closeModal()">Cancel</button>
+      <button class="btn-next" onclick="saveAppointment()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Salon<span>Ease</span></div>
+  <div class="footer-copy">© 2025 SalonEase. All rights reserved. Crafted with care for your beauty experience.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
